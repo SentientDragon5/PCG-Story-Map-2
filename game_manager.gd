@@ -6,7 +6,7 @@ const places : Array[String] = [
 	"Mountain",
 	"Field",
 	"Lake",
-	"River",
+	"Desert",
 	"Village"
 ]
 
@@ -36,7 +36,7 @@ const emotion_colors : Array[Color] = [
 
 @onready var sample_label: Label = $SampleLabel
 
-var tree_walked : Array[Label]
+var tree_walked : Array[Label] = []
 
 func _ready() -> void:
 	make_locations()
@@ -88,6 +88,8 @@ func make_locations():
 				
 				world.add_child(zone)
 				break
+				
+	paint_ground()
 
 func get_closest_zone(point: Vector2) -> Label:
 	var min_dist_sq = INF
@@ -106,7 +108,40 @@ func get_closest_zone(point: Vector2) -> Label:
 
 func paint_ground():
 	pass
+	tile_map.clear()
+	var viewport_size = cam.get_viewport_rect().size
 	
+	var world_top_left = -viewport_size * 0.5
+	var world_bottom_right = viewport_size * 0.5
+	
+	var map_top_left = tile_map.local_to_map(world_top_left)
+	var map_bottom_right = tile_map.local_to_map(world_bottom_right)
+	map_top_left -= Vector2i(2, 2)
+	map_bottom_right += Vector2i(2, 2)
+
+	for y in range(map_top_left.y, map_bottom_right.y + 1):
+		for x in range(map_top_left.x, map_bottom_right.x + 1):
+			var tile_pos = Vector2i(x, y)
+			
+			var world_pos = tile_map.map_to_local(tile_pos)
+			
+			var closest_zone = get_closest_zone(world_pos)
+			var place = closest_zone.text.split(" ")[0]
+			var atlas_coords = Vector2i(0, 0)
+			
+			match place:
+				"Field", "Village", "Forest":
+					atlas_coords = Vector2i(0, 0) # grass
+				"Lake":
+					atlas_coords = Vector2i(1, 0) # snow
+				"Mountain":
+					atlas_coords = Vector2i(1, 1) # rock
+				"Desert":
+					atlas_coords = Vector2i(0, 1) # sand
+				_:
+					atlas_coords = Vector2i(0, 0) # grass
+			
+			tile_map.set_cell(tile_pos, 0, atlas_coords)
 	
 
 func walk_path():
