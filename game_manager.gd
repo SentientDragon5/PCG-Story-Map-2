@@ -37,6 +37,7 @@ const emotion_colors : Array[Color] = [
 
 @onready var sample_label: Label = $SampleLabel
 
+var tree_walked : Array[Label]
 
 func _ready() -> void:
 	make_locations()
@@ -101,3 +102,12 @@ func get_closest_zone(point: Vector2) -> Label:
 			min_dist_sq = dist_sq
 			closest_zone = zone
 	return closest_zone
+
+
+func walk_path():
+	pass
+	#var start_radius = 150
+	#var start_pos = cam.global_position + Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized() * start_radius
+	#var start = get_closest_zone(start_pos)
+	## pick a point near and branch out in a tree
+	#var adj = get_adjecent_zones(start)
