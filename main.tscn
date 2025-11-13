@@ -1,6 +1,17 @@
-[gd_scene load_steps=2 format=3 uid="uid://b5uj4gkp51uvx"]
+[gd_scene load_steps=5 format=3 uid="uid://b5uj4gkp51uvx"]
 
 [ext_resource type="Script" uid="uid://b6fnh34o0ut78" path="res://game_manager.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://tcjjpviyi3mv" path="res://Art/tilemap.png" id="2_0xm2m"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h2yge"]
+texture = ExtResource("2_0xm2m")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_1bvp3"]
+sources/0 = SubResource("TileSetAtlasSource_h2yge")
 
 [node name="GameManager" type="Node2D"]
 script = ExtResource("1_ig7tw")
@@ -12,3 +23,6 @@ script = ExtResource("1_ig7tw")
 [node name="SampleLabel" type="Label" parent="."]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_set = SubResource("TileSet_1bvp3")

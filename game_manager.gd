@@ -3,7 +3,6 @@ extends Node2D
 
 const places : Array[String] = [
 	"Forest",
-	"Cliffs",
 	"Mountain",
 	"Field",
 	"Lake",
@@ -103,6 +102,12 @@ func get_closest_zone(point: Vector2) -> Label:
 			closest_zone = zone
 	return closest_zone
 
+@onready var tile_map: TileMapLayer = $TileMapLayer
+
+func paint_ground():
+	pass
+	
+	
 
 func walk_path():
 	pass
