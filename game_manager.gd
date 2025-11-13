@@ -29,8 +29,9 @@ const emotion_colors : Array[Color] = [
 
 var locations : Array[Node]
 @onready var world: Node2D = $World
-var bounds : Rect2
 @onready var cam: Camera2D = $Camera2D
+
+@export var margin = 60
 
 func _ready() -> void:
 	make_locations()
@@ -42,14 +43,19 @@ func _unhandled_input(_event: InputEvent) -> void:
 func make_locations():
 	for c in world.get_children():
 		c.queue_free()
-		
-	var pos = Vector2.ONE * 100
+
+	var viewport_size = cam.get_viewport_rect().size
+	
 	for i in range(5):
 		var zone = Label.new()
-		zone.position = pos
-		zone.text = places.pick_random() + " of " + emotions.pick_random()
-		world.add_child(zone)
-		pos += pos.rotated(rad_to_deg(randi_range(-30, 30))) * randf_range(0.8, 1.2)
+		var emotion_index = randi() % emotions.size()
 		
-
-	
+		zone.text = places.pick_random() + " of " + emotions[emotion_index]
+		zone.modulate = emotion_colors[emotion_index]
+		
+		zone.position = Vector2(
+			randf_range(margin, viewport_size.x - margin),
+			randf_range(margin, viewport_size.y - margin)
+		) - viewport_size * 0.5
+		
+		world.add_child(zone)
