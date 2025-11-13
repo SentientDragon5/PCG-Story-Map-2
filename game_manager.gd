@@ -35,6 +35,8 @@ const emotion_colors : Array[Color] = [
 @export var num_locations = 10
 @export var max_attempts_per_location = 50
 
+@onready var sample_label: Label = $SampleLabel
+
 
 func _ready() -> void:
 	make_locations()
@@ -42,6 +44,18 @@ func _ready() -> void:
 func _unhandled_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("regenerate"):
 		make_locations()
+
+func _process(_delta: float) -> void:
+	var mouse_pos = get_local_mouse_position()
+	sample_label.position = mouse_pos + Vector2(15, 15)
+	
+	var closest_zone = get_closest_zone(mouse_pos)
+	if closest_zone:
+		sample_label.text = closest_zone.text
+	else:
+		sample_label.text = "..."
+
+
 
 # loosely based of https://editor.p5js.org/Cacarisse/sketches/vBSru9PBF
 # Poisson Scatter
@@ -74,3 +88,16 @@ func make_locations():
 				
 				world.add_child(zone)
 				break
+
+func get_closest_zone(point: Vector2) -> Label:
+	var min_dist_sq = INF
+	var closest_zone: Label = null
+	
+	for zone in world.get_children():
+		if not zone is Label:
+			continue
+		var dist_sq = point.distance_squared_to(zone.position)
+		if dist_sq < min_dist_sq:
+			min_dist_sq = dist_sq
+			closest_zone = zone
+	return closest_zone

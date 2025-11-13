@@ -8,3 +8,7 @@ script = ExtResource("1_ig7tw")
 [node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="World" type="Node2D" parent="."]
+
+[node name="SampleLabel" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
